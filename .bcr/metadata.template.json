@@ -1,0 +1,16 @@
+{
+    "homepage": "https://github.com/rimelabs/rules_google_secret_manager",
+    "maintainers": [
+        {
+            "email": "ryanli@ryanli.org",
+            "github": "ryanli",
+            "github_user_id": 148289,
+            "name": "Ryan Li"
+        }
+    ],
+    "repository": [
+        "github:rimelabs/rules_google_secret_manager"
+    ],
+    "versions": [],
+    "yanked_versions": {}
+}
