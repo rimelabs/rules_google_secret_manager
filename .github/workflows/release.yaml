@@ -1,0 +1,27 @@
+name: Release
+
+# Uploads a stable source archive to the release. The Bazel Central Registry
+# rejects GitHub's auto-generated /archive/refs/tags/ URLs because their
+# checksums are not guaranteed stable; .bcr/source.template.json points at the
+# asset uploaded here instead.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and upload source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          archive="rules_google_secret_manager-${TAG}.tar.gz"
+          git archive --format=tar --prefix="rules_google_secret_manager-${version}/" "${TAG}" | gzip -n > "${archive}"
+          gh release upload "${TAG}" "${archive}"
